@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>千葉の明日の天気</title>
+</head>
+<body>
+
+<h1>千葉の明日の天気</h1>
+<div id="chibaWeather">読み込み中...</div>
+
+<script>
+fetch("https://api.open-meteo.com/v1/forecast?latitude=35.6074&longitude=140.1065&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia/Tokyo")
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("chibaWeather").innerHTML =
+      "最高気温：" + data.daily.temperature_2m_max[1] + "℃<br>" +
+      "最低気温：" + data.daily.temperature_2m_min[1] + "℃";
+  });
+</script>
+
+</body>
+</html>
